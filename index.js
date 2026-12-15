@@ -3,7 +3,12 @@ const { setIntervalAsync } = require('set-interval-async/dynamic');
 const fs = require('fs');
 const path = require('path');
 
-const webhookUrl = 'https://canary.discord.com/api/webhooks/1401905530720616580/VXYCONkXDsnlMmhAEPxTaMvzsVrPEjnYjRslekW61qoRVeM2nrNQ7YonnfX8GHSo5Jha';
+const webhookUrl = process.env.DISCORD_WEBHOOK_URL;
+
+if (!webhookUrl) {
+  console.error('Set DISCORD_WEBHOOK_URL before starting the tracker.');
+  process.exit(1);
+}
 const FETCH_INTERVAL = 30000;
 const POST_DELAY_MS = 2000;
 const CACHE_FILE = path.join(__dirname, 'status_cache.json');
