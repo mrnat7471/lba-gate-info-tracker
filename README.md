@@ -15,13 +15,7 @@ A gate-only change does not trigger an alert if the status stays the same. The s
 
 ## Run locally
 
-You'll need Node.js, npm and a Discord webhook for a channel you control. If `index.js` has a hard-coded webhook, set `webhookUrl` to read from the environment in your local copy.
-
-```js
-const webhookUrl = process.env.DISCORD_WEBHOOK_URL;
-```
-
-Install the dependencies and run the script from the repository root.
+You'll need Node.js, npm and a Discord webhook for a channel you control. Set `DISCORD_WEBHOOK_URL` in your environment and run the script from the repository root.
 
 ```sh
 npm ci
